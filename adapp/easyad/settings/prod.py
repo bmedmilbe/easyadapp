@@ -3,10 +3,14 @@ import os
 import dj_database_url
 from dotenv import find_dotenv, load_dotenv
 
-from .common import *
-
 # Force python-dotenv to find the file and override any empty terminal variables
 load_dotenv(find_dotenv(), override=True)
+
+from .aws_secrets import load_aws_parameters
+from .common import *
+
+# Load AWS keys into memory before reading the settings
+load_aws_parameters(path="/bmtec/easyad/", region="eu-west-2")
 # --- CORE SETTINGS ---
 # Safely convert DEBUG string to boolean, defaulting to False
 # DEBUG = True
